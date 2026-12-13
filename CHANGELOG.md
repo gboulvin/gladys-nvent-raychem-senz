@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-13
+
 ### Added
 
 - First version of the nVent RAYCHEM SENZ integration: thermostats read from the SENZ cloud (OAuth2 refresh token), with temperature, setpoint and mode (read-only).
@@ -20,4 +22,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices (weather station, plug, light, switch, motion sensor, camera), the Open-Meteo example and their scenes, widget and tests.
 
-[Unreleased]: https://github.com/gboulvin/gladys-nvent-raychem-senz/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-nvent-raychem-senz/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-nvent-raychem-senz/releases/tag/v1.1.0
