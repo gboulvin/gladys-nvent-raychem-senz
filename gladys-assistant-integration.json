@@ -4,78 +4,115 @@
   "name": "nVent RAYCHEM SENZ",
   "description": {
     "en": "nVent RAYCHEM SENZ thermostats: temperature, setpoint, mode",
-    "fr": "Intégration nVent RAYCHEM SENZ pour Gladys Assistant.",
-    "de": "nVent RAYCHEM SENZ-Integration für Gladys Assistant.",
-    "es": "Integración de nVent RAYCHEM SENZ para Gladys Assistant."
+    "fr": "Thermostats nVent RAYCHEM SENZ : température, consigne et mode",
+    "de": "nVent RAYCHEM SENZ Thermostate: Temperatur, Sollwert und Modus",
+    "es": "Termostatos nVent RAYCHEM SENZ: temperatura, consigna y modo"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-nvent-raychem-senz:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-nvent-raychem-senz/main/cover.png",
   "categories": ["climate"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Create an application on the nVent developer portal, authorize it once with your SENZ account, then paste the client id, client secret and refresh token below.",
+        "fr": "Créez une application sur le portail développeur nVent, autorisez-la une fois avec votre compte SENZ, puis collez ci-dessous le client id, le client secret et le refresh token.",
+        "de": "Erstellen Sie im nVent-Entwicklerportal eine Anwendung, autorisieren Sie sie einmal mit Ihrem SENZ-Konto und fügen Sie unten Client-ID, Client-Secret und Refresh-Token ein.",
+        "es": "Cree una aplicación en el portal de desarrolladores de nVent, autorícela una vez con su cuenta SENZ y pegue abajo el client id, el client secret y el refresh token."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/senz/",
+          "label": {
+            "en": "How to get the credentials (Home Assistant guide)",
+            "fr": "Obtenir les identifiants (guide Home Assistant)",
+            "de": "Zugangsdaten erhalten (Home-Assistant-Anleitung)",
+            "es": "Obtener las credenciales (guía de Home Assistant)"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "client_id",
+      "type": "string",
+      "label": {
+        "en": "Client id",
+        "fr": "Client id",
+        "de": "Client-ID",
+        "es": "Client id"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Client id of your application on the nVent developer portal.",
+        "fr": "Client id de votre application sur le portail développeur nVent.",
+        "de": "Client-ID Ihrer Anwendung im nVent-Entwicklerportal.",
+        "es": "Client id de su aplicación en el portal de desarrolladores de nVent."
+      },
+      "placeholder": {
+        "en": "e.g. 0a1b2c3d",
+        "fr": "ex. 0a1b2c3d",
+        "de": "z. B. 0a1b2c3d",
+        "es": "p. ej. 0a1b2c3d"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "client_secret",
+      "type": "secret",
+      "label": {
+        "en": "Client secret",
+        "fr": "Client secret",
+        "de": "Client-Secret",
+        "es": "Client secret"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Client secret of your application.",
+        "fr": "Client secret de votre application.",
+        "de": "Client-Secret Ihrer Anwendung.",
+        "es": "Client secret de su aplicación."
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "refresh_token",
+      "type": "secret",
+      "label": {
+        "en": "Refresh token",
+        "fr": "Refresh token",
+        "de": "Refresh-Token",
+        "es": "Refresh token"
+      },
+      "description": {
+        "en": "Refresh token obtained when you authorized the application.",
+        "fr": "Refresh token obtenu lors de l'autorisation de l'application.",
+        "de": "Refresh-Token, den Sie bei der Autorisierung der Anwendung erhalten haben.",
+        "es": "Refresh token obtenido al autorizar la aplicación."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +122,235 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "mode_changed",
+      "label": {
+        "en": "Mode changed",
+        "fr": "Mode modifié",
+        "de": "Modus geändert",
+        "es": "Modo modificado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A thermostat switched to another mode.",
+        "fr": "Un thermostat est passé dans un autre mode.",
+        "de": "Ein Thermostat wechselte in einen anderen Modus.",
+        "es": "Un termostato cambió a otro modo."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Thermostat name",
+            "fr": "Nom du thermostat",
+            "de": "Name des Thermostats",
+            "es": "Nombre del termostato"
+          }
+        },
+        {
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          }
+        },
+        {
+          "key": "previous_mode",
+          "type": "string",
+          "label": {
+            "en": "Previous mode",
+            "fr": "Ancien mode",
+            "de": "Voriger Modus",
+            "es": "Modo anterior"
+          }
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature (°C)",
+            "fr": "Température (°C)",
+            "de": "Temperatur (°C)",
+            "es": "Temperatura (°C)"
+          }
+        },
+        {
+          "key": "setpoint",
+          "type": "number",
+          "label": {
+            "en": "Setpoint (°C)",
+            "fr": "Consigne (°C)",
+            "de": "Solltemperatur (°C)",
+            "es": "Consigna (°C)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "thermostat_offline",
+      "label": {
+        "en": "Thermostat offline",
+        "fr": "Thermostat hors ligne",
+        "de": "Thermostat offline",
+        "es": "Termostato sin conexión"
+      },
+      "description": {
+        "en": "A thermostat lost its connection to the SENZ cloud.",
+        "fr": "Un thermostat a perdu sa connexion au cloud SENZ.",
+        "de": "Ein Thermostat hat die Verbindung zur SENZ-Cloud verloren.",
+        "es": "Un termostato perdió su conexión con la nube SENZ."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Thermostat name",
+            "fr": "Nom du thermostat",
+            "de": "Name des Thermostats",
+            "es": "Nombre del termostato"
+          }
+        }
+      ]
+    },
+    {
+      "key": "thermostat_online",
+      "label": {
+        "en": "Thermostat back online",
+        "fr": "Thermostat de nouveau en ligne",
+        "de": "Thermostat wieder online",
+        "es": "Termostato de nuevo en línea"
+      },
+      "description": {
+        "en": "A thermostat is connected to the SENZ cloud again.",
+        "fr": "Un thermostat est de nouveau connecté au cloud SENZ.",
+        "de": "Ein Thermostat ist wieder mit der SENZ-Cloud verbunden.",
+        "es": "Un termostato vuelve a estar conectado a la nube SENZ."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Thermostat name",
+            "fr": "Nom du thermostat",
+            "de": "Name des Thermostats",
+            "es": "Nombre del termostato"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_thermostats",
+      "label": {
+        "en": "Refresh the thermostats",
+        "fr": "Actualiser les thermostats",
+        "de": "Thermostate aktualisieren",
+        "es": "Actualizar los termostatos"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the SENZ cloud now and update every thermostat.",
+        "fr": "Lit le cloud SENZ maintenant et met à jour chaque thermostat.",
+        "de": "Liest jetzt die SENZ-Cloud und aktualisiert jedes Thermostat.",
+        "es": "Lee la nube SENZ ahora y actualiza cada termostato."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "count",
+          "type": "number",
+          "label": {
+            "en": "Thermostats found",
+            "fr": "Thermostats trouvés",
+            "de": "Gefundene Thermostate",
+            "es": "Termostatos encontrados"
+          }
+        },
+        {
+          "key": "offline",
+          "type": "number",
+          "label": {
+            "en": "Thermostats offline",
+            "fr": "Thermostats hors ligne",
+            "de": "Offline-Thermostate",
+            "es": "Termostatos sin conexión"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "thermostats",
+      "label": {
+        "en": "SENZ thermostats",
+        "fr": "Thermostats SENZ",
+        "de": "SENZ-Thermostate",
+        "es": "Termostatos SENZ"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Temperature, setpoint, mode and connection of each thermostat.",
+        "fr": "Température, consigne, mode et connexion de chaque thermostat.",
+        "de": "Temperatur, Sollwert, Modus und Verbindung jedes Thermostats.",
+        "es": "Temperatura, consigna, modo y conexión de cada termostato."
+      },
+      "icon": "thermometer",
+      "action_timeout_seconds": 30
     }
   ]
 }
