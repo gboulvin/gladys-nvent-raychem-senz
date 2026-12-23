@@ -67,6 +67,8 @@ test('fetchThermostats refreshes the token, reads the account and caches it', as
   assert.equal(calls.length, 3, 'forced read reuses the access token');
   const saved = JSON.parse(await readFile(join(process.env.SENZ_DATA_DIR, 'senz-token.json')));
   assert.equal(saved.refresh_token, 'r2', 'the rotated refresh token is kept');
+  // A silent server must not block the integration: every request has a deadline.
+  for (const { init } of calls) assert.ok(init.signal instanceof AbortSignal);
 });
 
 test('a 401 renews the token once, then fails', async (t) => {

@@ -19,6 +19,8 @@ export const TOKEN_URL = 'https://id.senzthermostat.nvent.com/connect/token';
 // Several devices poll at once: share one cloud read for a short while.
 const CACHE_MS = 30_000;
 const EXPIRY_MARGIN_MS = 60_000;
+// `fetch` alone waits up to 5 minutes for a silent server.
+const REQUEST_TIMEOUT_MS = 15_000;
 
 let session = null; // { accessToken, expiresAt, refreshToken, source }
 let cache = null; // { at, thermostats }
@@ -64,6 +66,7 @@ async function getAccessToken(config) {
       client_id: config.client_id,
       client_secret: config.client_secret,
     }),
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
   if (!response.ok) {
     throw new SenzError(`SENZ token refresh refused (HTTP ${response.status})`);
@@ -113,6 +116,7 @@ async function request(config, retry = true) {
   const token = await getAccessToken(config);
   const response = await fetch(`${API_URL}/account`, {
     headers: { authorization: `Bearer ${token}`, accept: 'application/json' },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
   if (response.status === 401 && retry) {
     session = null;
