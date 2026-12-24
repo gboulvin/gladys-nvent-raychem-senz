@@ -1,6 +1,6 @@
 {
   "name": "gladys-nvent-raychem-senz",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "nVent RAYCHEM SENZ thermostats for Gladys Assistant (external integration, JavaScript SDK).",
   "type": "module",
